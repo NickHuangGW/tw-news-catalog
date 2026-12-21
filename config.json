@@ -1,0 +1,45 @@
+{
+  "_說明": "時事目錄設定。修改後推送到 GitHub，下次排程就會套用。欄位說明請看 README.md。",
+  "quotaBudget": 1500,
+  "maxUnitsPerRun": 150,
+  "maxUnitsPerDiscoverRun": 800,
+  "reserveUnits": 20,
+  "regionCode": "TW",
+  "relevanceLanguage": "zh-Hant",
+  "allowCountries": [
+    "TW"
+  ],
+  "discoverEveryDays": 30,
+  "maxDiscoverSearches": 6,
+  "discoverQueries": [
+    {
+      "q": "新聞"
+    },
+    {
+      "q": "新聞台"
+    },
+    {
+      "q": "新聞 直播"
+    },
+    {
+      "q": "政論"
+    },
+    {
+      "q": "時事"
+    },
+    {
+      "q": "國際新聞"
+    }
+  ],
+  "trackTopN": 40,
+  "keepDays": 30,
+  "pollPages": 3,
+  "hotDays": 2,
+  "statsEveryHours": 6,
+  "maxStatsCalls": 40,
+  "refreshAfterDays": 25,
+  "maxRefreshVideoCalls": 20,
+  "seedChannels": [],
+  "blockedChannels": [],
+  "blockedWords": []
+}

@@ -1,0 +1,5 @@
+# 手動指定的頻道：這裡的頻道一律追蹤（不論觀看數排名），只收最近 30 天的影片。
+# 平常不用填：系統會自動挑總觀看數最高的台灣新聞頻道。想多收某個頻道時才加在這裡。
+# 一行一個：頻道網址（https://www.youtube.com/@代號 或 .../channel/UC…）、頻道 ID（UC 開頭）或 @代號。
+# 「#」後面是備註。Google Takeout 的 subscriptions.csv 也可以直接上傳到這個資料夾。
+# 不想收的頻道請加到 config.json 的 blockedChannels（填頻道 ID）。

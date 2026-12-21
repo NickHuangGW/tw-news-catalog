@@ -1,0 +1,21 @@
+{
+  "name": "tw-news-catalog",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "台灣時事新聞 YouTube 影片目錄：資料管線 + PWA",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/",
+    "build": "node pipeline/run.mjs --out dist",
+    "build:offline": "node pipeline/run.mjs --out dist --offline",
+    "demo": "node pipeline/run.mjs --out dist --mock",
+    "serve": "node scripts/serve.mjs dist 8080",
+    "channels": "node scripts/channels.mjs"
+  },
+  "dependencies": {
+    "opencc-js": "1.4.2"
+  }
+}
