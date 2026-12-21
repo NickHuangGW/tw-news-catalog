@@ -3,6 +3,7 @@
   "short_name": "時事新聞",
   "description": "整理台灣熱門新聞台的最新 YouTube 影片，每 3 小時更新。",
   "lang": "zh-Hant",
+  "id": "/tw-news-catalog/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

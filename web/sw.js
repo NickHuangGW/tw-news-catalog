@@ -1,7 +1,7 @@
 // Service Worker：介面檔案離線可用；目錄資料「網路優先、失敗時用快取」。
 // 同一個網域（github.io）下還有其他目錄網站：快取名稱一律加 PREFIX，清舊快取時只動自己的。
 const PREFIX = 'news-';
-const VERSION = '1';
+const VERSION = '2';
 const SHELL_CACHE = `${PREFIX}shell-${VERSION}`, DATA_CACHE = `${PREFIX}data-${VERSION}`;
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 't2s.json', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 

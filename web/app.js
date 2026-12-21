@@ -387,6 +387,10 @@ async function renderSettings() {
   $app.innerHTML = `
     <h2 style="margin:4px 0 12px">設定</h2>
     <section class="panel">
+      <h2>加到主畫面</h2>
+      ${installHtml()}
+    </section>
+    <section class="panel">
       <h2>資料</h2>
       <p>目錄更新時間：${esc(catalog.generatedAt ? new Date(catalog.generatedAt).toLocaleString('zh-TW') : '未知')}<br>
       共 ${catalog.total} 支影片、${catalog.channels.length} 個頻道${catalog.demo ? '（示範資料）' : ''}
@@ -403,6 +407,7 @@ async function renderSettings() {
       使用本目錄即表示同意 <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube 服務條款</a>；資料處理請參考 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 隱私權政策</a>。
       本目錄是個人整理，與 YouTube 及各頻道無關，不代表任何立場。</p>
     </section>`;
+  document.getElementById('installBtn')?.addEventListener('click', doInstall);
   document.getElementById('clearSeen').addEventListener('click', () => {
     if (!confirm('確定要清除所有「看過」標記嗎？')) return;
     seen = {};
@@ -411,7 +416,56 @@ async function renderSettings() {
   });
 }
 
+// ---------- 加到主畫面 ----------
+// Chrome 的自動安裝提示由瀏覽器自己決定要不要跳（被關掉一次後會很久不再出現），
+// 所以另外提供按鈕：有 beforeinstallprompt 就直接叫出安裝視窗，否則顯示手動步驟。
+let installEvt = null;
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent);
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  installEvt = e;
+  if (!store.get('installHidden', false) && !isStandalone()) showInstallBar();
+  if (location.hash === '#/settings') renderSettings();
+});
+window.addEventListener('appinstalled', () => {
+  installEvt = null;
+  document.getElementById('installBar')?.remove();
+});
+function showInstallBar() {
+  if (document.getElementById('installBar')) return;
+  const bar = document.createElement('div');
+  bar.id = 'installBar';
+  bar.className = 'install-bar';
+  bar.innerHTML = '<span>把「時事新聞」加到主畫面，像 App 一樣開啟</span><button class="btn" id="installBarBtn">安裝</button><button class="install-x" id="installBarX" aria-label="不要再顯示">✕</button>';
+  document.body.appendChild(bar);
+  bar.querySelector('#installBarBtn').addEventListener('click', doInstall);
+  bar.querySelector('#installBarX').addEventListener('click', () => {
+    store.set('installHidden', true);
+    bar.remove();
+  });
+}
+async function doInstall() {
+  if (!installEvt) {
+    alert(isIOS() ? '請用 Safari 開啟本頁，點下方「分享」→「加入主畫面」。' : '請點 Chrome 右上角「⋮」→「加到主畫面」或「安裝應用程式」。');
+    return;
+  }
+  installEvt.prompt();
+  await installEvt.userChoice.catch(() => {});
+  installEvt = null;
+  document.getElementById('installBar')?.remove();
+  if (location.hash === '#/settings') renderSettings();
+}
+function installHtml() {
+  if (isStandalone()) return '<p>目前已經是從主畫面開啟的 App。</p>';
+  const how = isIOS()
+    ? 'iPhone／iPad：用 Safari 開啟本頁，點下方「分享」→「加入主畫面」。'
+    : 'Android：點 Chrome 右上角「⋮」→「加到主畫面」或「安裝應用程式」。';
+  return `<p>${how}</p><button class="btn" id="installBtn">安裝到主畫面</button>`;
+}
+
 // ---------- 收藏按鈕（事件委派） ----------
+
 $app.addEventListener('click', (e) => {
   const b = e.target.closest('[data-fav]');
   if (!b) return;
